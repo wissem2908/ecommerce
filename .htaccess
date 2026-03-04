@@ -1,0 +1,49 @@
+Options -Indexes
+ServerSignature Off
+
+# ── PHP hardening ─────────────────────────────────────────────────────────────
+php_flag display_errors Off
+php_value session.cookie_httponly 1
+php_value session.use_strict_mode 1
+
+# ── Security headers ──────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options         "SAMEORIGIN"
+  Header always set X-XSS-Protection        "1; mode=block"
+  Header always set X-Content-Type-Options  "nosniff"
+  Header always set Referrer-Policy         "strict-origin-when-cross-origin"
+</IfModule>
+
+# ── Rewrite engine ────────────────────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /ecommerce/
+
+  # Deny access to config directory
+  RewriteRule ^config/      - [F,L]
+
+  # Force trailing slash off for pages
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} /$ [NC]
+  RewriteRule (.*)/ $1 [R=301,L]
+</IfModule>
+
+# ── Protect sensitive files ────────────────────────────────────────────────────
+<FilesMatch "\.(sql|env|log|sh|bak)$">
+  Require all denied
+</FilesMatch>
+
+# ── Gzip compression ──────────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json
+</IfModule>
+
+# ── Browser caching ───────────────────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg  "access plus 1 month"
+  ExpiresByType image/png   "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/css    "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+</IfModule>

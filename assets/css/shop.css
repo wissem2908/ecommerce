@@ -1,0 +1,163 @@
+/* assets/css/shop.css */
+
+/* ── Sidebar ───────────────────────────────────────────────────────────────── */
+.shop-sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: sticky;
+  top: 88px;
+}
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.sidebar-section {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-section:last-child { border-bottom: none; }
+.sidebar-title {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text-muted);
+  margin-bottom: .75rem;
+}
+
+/* Categories list */
+.sidebar-cats {
+  list-style: none;
+  padding: 0; margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sidebar-cats a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .5rem .75rem;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: all var(--transition);
+}
+.sidebar-cats a:hover,
+.sidebar-cats a.active {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+.sidebar-cats a.active { font-weight: 600; }
+.sidebar-cats a span {
+  font-size: 11px;
+  background: var(--border);
+  border-radius: 99px;
+  padding: 1px 7px;
+  color: var(--text-muted);
+}
+.sidebar-cats a.active span { background: var(--primary); color: #fff; }
+
+/* Price range */
+.price-inputs {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.price-inputs .form-control { font-size: 13px; padding: .45rem .7rem; }
+.price-inputs span           { color: var(--text-muted); font-size: 13px; flex-shrink: 0; }
+.price-hint                  { font-size: 11px; color: var(--text-muted); }
+
+/* ── Toolbar ───────────────────────────────────────────────────────────────── */
+.shop-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .75rem 1rem;
+}
+
+.view-btns { display: flex; gap: 4px; }
+.view-btn {
+  width: 34px; height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: all var(--transition);
+}
+.view-btn:hover, .view-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* ── Active filters ────────────────────────────────────────────────────────── */
+.active-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.filter-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+.filter-tag {
+  font-size: 12px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 99px;
+  padding: .2rem .75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+.filter-tag a { color: var(--primary); font-size: 10px; }
+.filter-clear { font-size: 12px; color: var(--danger); text-decoration: underline; margin-left: .25rem; }
+
+/* ── List view ─────────────────────────────────────────────────────────────── */
+#productsGrid.list-view .product-col {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 0 0 100%;
+}
+#productsGrid.list-view .product-card {
+  flex-direction: row;
+  height: auto !important;
+}
+#productsGrid.list-view .product-card__image-wrap {
+  width: 180px;
+  min-width: 180px;
+  aspect-ratio: 1/1;
+}
+#productsGrid.list-view .product-card__wish { top: 8px; right: 8px; }
+
+/* Mobile sidebar */
+@media (max-width: 991px) {
+  .shop-sidebar {
+    position: fixed;
+    top: 0; left: -100%;
+    width: 300px; height: 100%;
+    z-index: 2000;
+    border-radius: 0;
+    overflow-y: auto;
+    transition: left .3s ease;
+    box-shadow: var(--shadow-lg);
+  }
+  .shop-sidebar.open { left: 0; }
+}
